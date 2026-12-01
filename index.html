@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FundTrail</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/ethers@6.15.0/dist/ethers.umd.min.js"></script>
+<script defer src="config.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><a href="./" class="brand">Fund<span>Trail</span></a><div><span id="network">Sepolia</span> <button id="connect" type="button">เชื่อม Wallet</button></div></header>
+<main>
+<section class="intro"><div><h1>ติดตามเงินทุน<br>ทุกงวดงาน</h1><p>สนับสนุนโครงการ ตรวจหลักฐาน และติดตามการจ่าย ETH ได้ในหน้าเดียว</p></div>
+<label>เลือกโครงการ <select id="campaigns" aria-label="เลือกโครงการ"></select></label></section>
+<p id="message" role="status" aria-live="polite"></p>
+<details id="create"><summary>สร้างแคมเปญ</summary>
+<form id="create-form">
+<label>ชื่อโครงการ <input name="title" required maxlength="100"></label>
+<label>เป้าระดมทุน (ETH) <input name="goal" inputmode="decimal" required></label>
+<label>เวลาระดมทุน (นาที) <input name="funding" type="number" min="1" max="525600" required></label>
+<label>เวลาส่งหลักฐานและเวลาโหวตต่อช่วง (นาที) <input name="review" type="number" min="1" max="129600" required></label>
+<label>งวดงานและงบ (หนึ่งบรรทัดต่องวด ใช้ | คั่น) <textarea name="milestones" required rows="3" placeholder="สร้างต้นแบบ | 0.001"></textarea></label>
+<button>บันทึกแคมเปญ</button>
+</form></details>
+<section id="project" aria-label="รายละเอียดโครงการ"></section>
+</main>
+</body></html>
